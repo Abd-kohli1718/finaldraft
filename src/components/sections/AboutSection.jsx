@@ -16,7 +16,7 @@ const AboutSection = () => {
           <div className="interactive-module p-2 bg-black border border-cyberYellow/10">ORG: <span className="text-cyberYellow font-black">COMP_DEPT_SLRTCE</span></div>
           <div className="interactive-module p-2 bg-black border border-cyberYellow/10">SPONSOR: <span className="text-cyberYellow font-black">IEEE_MH_SECTION</span></div>
           <div className="interactive-module p-2 bg-black border border-cyberYellow/10">MODE: <span className="text-cyberYellow font-black">HYBRID_UPLINK</span></div>
-          <div className="interactive-module p-2 bg-black border border-cyberYellow/10">PRIZE: <span className="text-cyberYellow font-black">₹1,00,000+</span></div>
+          <div className="interactive-module p-2 bg-black border border-cyberYellow/10">PRIZE: <span className="text-cyberYellow font-black">₹50,000+</span></div>
         </div>
       </div>
     </section>

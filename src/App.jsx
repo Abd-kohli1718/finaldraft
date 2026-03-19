@@ -1,9 +1,12 @@
 import React, { useState, useEffect } from 'react';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
+import { AuthProvider } from './context/AuthContext';
+import ProtectedRoute from './components/ProtectedRoute';
+
 import BootSequence from './components/BootSequence';
-import CanvasParticles from './components/CanvasParticles';
 import Header from './components/Header';
 import Footer from './components/Footer';
 
@@ -16,11 +19,16 @@ import TimelineSection from './components/sections/TimelineSection';
 import PrizesSection from './components/sections/PrizesSection';
 import FaqSection from './components/sections/FaqSection';
 import StatusSection from './components/sections/StatusSection';
-import VScrollSequence from './components/VScrollSequence';
+
+import AuthPage from './pages/AuthPage';
+import DashboardPage from './pages/DashboardPage';
+import TeamPage from './pages/TeamPage';
+import SubmissionPage from './pages/SubmissionPage';
+import GuidelinesPage from './pages/GuidelinesPage';
 
 gsap.registerPlugin(ScrollTrigger);
 
-function App() {
+function HomePage() {
   const [bootComplete, setBootComplete] = useState(false);
   const [isMobileWindow, setIsMobileWindow] = useState(window.innerWidth < 768);
 
@@ -160,26 +168,19 @@ function App() {
     <div className="antialiased select-none min-h-screen">
       <div className="fixed inset-0 -z-[10] bg-black" id="background-container">
         {bootComplete && (
-          isMobileWindow ? (
-            <div className="w-full h-full relative" style={{ backgroundColor: '#000000' }}>
-              <video 
-                src="/assets/v42.mp4" 
-                autoPlay 
-                loop 
-                muted 
-                playsInline 
-                className="w-full h-full object-cover relative pointer-events-none mix-blend-screen opacity-50" 
-              />
-              <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-black via-transparent to-black opacity-80" />
-            </div>
-          ) : (
-            <VScrollSequence />
-          )
+          <div className="w-full h-full relative" style={{ backgroundColor: '#000000' }}>
+            <video 
+              src="/ooo.mp4" 
+              autoPlay 
+              loop 
+              muted 
+              playsInline 
+              className="w-full h-full object-cover relative pointer-events-none opacity-50" 
+            />
+            <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-black via-transparent to-black opacity-80" />
+          </div>
         )}
       </div>
-      <div id="shutter-flash"></div>
-      <div className="heartbeat-bg"></div>
-      <CanvasParticles />
 
       {!bootComplete && <BootSequence onComplete={() => setBootComplete(true)} />}
 
@@ -202,6 +203,29 @@ function App() {
         </>
       )}
     </div>
+  );
+}
+
+function App() {
+  return (
+    <AuthProvider>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/auth" element={<AuthPage />} />
+        <Route path="/dashboard" element={
+          <ProtectedRoute><DashboardPage /></ProtectedRoute>
+        } />
+        <Route path="/team" element={
+          <ProtectedRoute><TeamPage /></ProtectedRoute>
+        } />
+        <Route path="/submission" element={
+          <ProtectedRoute><SubmissionPage /></ProtectedRoute>
+        } />
+        <Route path="/guidelines" element={
+          <ProtectedRoute><GuidelinesPage /></ProtectedRoute>
+        } />
+      </Routes>
+    </AuthProvider>
   );
 }
 

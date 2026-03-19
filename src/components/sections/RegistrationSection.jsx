@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 const RegistrationSection = () => {
+  const navigate = useNavigate();
   const [timeLeft, setTimeLeft] = useState({ days: '00', hours: '00', minutes: '00', seconds: '00' });
 
   useEffect(() => {
@@ -53,7 +55,10 @@ const RegistrationSection = () => {
           </div>
         </div>
         <div className="mt-6 md:mt-8">
-          <button className="bg-black text-cyberYellow border border-cyberYellow px-6 sm:px-8 md:px-12 py-3 md:py-4 text-xs sm:text-sm md:text-base font-black uppercase skew-x-[-10deg] hover:bg-cyberYellow hover:text-black hover:scale-110 transition-all button-glitch shadow-[0_0_20px_rgba(255,251,0,0.4)] corrupt-on-hover" data-text="DATA_CORRUPTED">
+          <button onClick={() => {
+            localStorage.removeItem('neofuture_auth');
+            navigate('/auth');
+          }} className="bg-black text-cyberYellow border border-cyberYellow px-6 sm:px-8 md:px-12 py-3 md:py-4 text-xs sm:text-sm md:text-base font-black uppercase skew-x-[-10deg] hover:bg-cyberYellow hover:text-black hover:scale-110 transition-all button-glitch shadow-[0_0_20px_rgba(255,251,0,0.4)] corrupt-on-hover" data-text="DATA_CORRUPTED">
             Initialize_Registration
           </button>
         </div>

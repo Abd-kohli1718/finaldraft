@@ -1,6 +1,8 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 
 const Header = () => {
+  const navigate = useNavigate();
   return (
     <header className="fixed top-0 left-0 w-full z-[150] px-3 md:px-6 py-3 md:py-4 flex justify-between items-center border-b border-cyberYellow/20 bg-cyberBlack/90 backdrop-blur-2xl opacity-0 translate-y-[-100%]" id="main-header">
       <div className="flex items-center gap-2 md:gap-4">
@@ -31,7 +33,10 @@ const Header = () => {
             <span className="inline-block skew-x-[10deg] text-black">OPEN UNTIL 6 APRIL 2026</span>
           </span>
         </div>
-        <button className="bg-black text-cyberYellow border border-cyberYellow px-4 sm:px-6 py-1.5 sm:py-2 text-[8px] sm:text-[10px] font-black uppercase skew-x-[-20deg] hover:bg-cyberYellow hover:text-black hover:shadow-[0_0_20px_rgba(255,251,0,0.7)] transition-all pointer-events-auto button-glitch corrupt-on-hover" data-text="DATA_CORRUPTED">
+        <button onClick={() => {
+          localStorage.removeItem('neofuture_auth');
+          navigate('/auth');
+        }} className="bg-black text-cyberYellow border border-cyberYellow px-4 sm:px-6 py-1.5 sm:py-2 text-[8px] sm:text-[10px] font-black uppercase skew-x-[-20deg] hover:bg-cyberYellow hover:text-black hover:shadow-[0_0_20px_rgba(255,251,0,0.7)] transition-all pointer-events-auto button-glitch corrupt-on-hover" data-text="DATA_CORRUPTED">
           <span className="inline-block skew-x-[20deg]">Register_Now</span>
         </button>
       </div>
